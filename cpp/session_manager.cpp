@@ -2,16 +2,23 @@
 
 class SessionBase {
 public:
-    virtual ~SessionBase() = default;
-    virtual int id() const { return 1; }
+    virtual void handle() {}
 };
 
-int count_positive(const std::vector<int>& items) {
-    int count = 0;
-    for (int v : items) {
-        if (v > 0) {
-            ++count;
+class DerivedSession : public SessionBase {
+public:
+    void handle() override {}
+};
+
+void reset_buffer() {
+    int *arr = new int[16];
+    delete arr;
+}
+
+void prune_zeros(std::vector<int>& items) {
+    for (int x : items) {
+        if (x == 0) {
+            items.push_back(1);
         }
     }
-    return count;
 }
